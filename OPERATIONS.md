@@ -100,7 +100,6 @@ The Receiver triggers reconciliation on push, eliminating the need for frequent 
 | `flux-system` (kudofools-infra) | `kudofools-infra-webhook` | `kudofools-infra-webhook` | `kv/kudofools-infra/webhook-token` |
 | `matrix-conduit` | `matrix-conduit-webhook` | `matrix-conduit-webhook` | `kv/matrix-conduit/webhook-token` |
 | `element-web` | `element-web-webhook` | `element-web-webhook` | `kv/element-web/webhook-token` |
-| `waterstop-static` | `waterstop-static-git` / `waterstop-static-image` | `waterstop-static-webhook` | `kv/waterstop-static/webhook-token` |
 
 To set up:
 
@@ -194,42 +193,6 @@ Then configure the webhook in the **element-web repo → Settings → Webhooks �
 
 Flux validates via `X-Hub-Signature` HMAC (not the Authorization header).
 
-### Waterstop static webhook setup
-
-Two receivers share the `waterstop-static-webhook` Secret, synced from `kv/waterstop-static/webhook-token`: `waterstop-static-git` (Forgejo push events) and `waterstop-static-image` (generic receiver for zot image pushes).
-
-```bash
-# 1. Generate token and write it to OpenBao
-WATERSTOP_TOKEN=$(openssl rand -base64 32)
-ROOT_TOKEN=$(jq -r '.root_token' ~/.bao-keys.json)
-kubectl exec -n openbao openbao-0 -- env BAO_TOKEN=$ROOT_TOKEN bao kv put kv/waterstop-static/webhook-token token=$WATERSTOP_TOKEN
-
-# 2. Get webhook paths
-kubectl -n flux-system get receiver waterstop-static-git -o jsonpath='{.status.webhookPath}'
-kubectl -n flux-system get receiver waterstop-static-image -o jsonpath='{.status.webhookPath}'
-
-# 3. Restart ESO after the OpenBao policy change (it caches its Kubernetes-auth token), then force sync
-kubectl -n flux-system rollout restart deploy/external-secrets
-kubectl annotate externalsecret -n flux-system waterstop-static-webhook force-sync=$(date +%s) --overwrite
-```
-
-Then configure the webhook in the **waterstop-static repo → Settings → Webhooks → Add Webhook** (select **Forgejo**):
-
-| Field | Value |
-|---|---|
-| Target URL | `https://flux-webhook.kudofools.dev<hook>` |
-| HTTP Method | POST |
-| POST Content Type | `application/json` |
-| Secret | the token from `kv/waterstop-static/webhook-token` |
-| Trigger On | Push Events |
-| Branch filter | `main` |
-
-Flux validates via `X-Hub-Signature` HMAC (not the Authorization header).
-
-The image receiver is wired into zot's event sinks, so image pushes trigger the `waterstop-static-image` Receiver immediately and the ImageRepository re-scans without waiting for the 12h interval (see Image webhook below).
-
-A tunnel credentials/config change requires `kubectl -n kube-system rollout restart deploy/waterstop-cloudflared`; the subPath mounts do not update in place.
-
 ### Force ESO sync
 
 ```bash
@@ -242,12 +205,11 @@ Image pushes to zot trigger instant image-automation scans: zot's `events` exten
 
 Generic receivers accept any POST; security is the random webhook path (no signature check, unlike the Forgejo webhooks).
 
-Current wiring (in `clusters/default/infra/apps/zot/config.json` + `clusters/default/intikepri-static-image.yaml` / `clusters/default/waterstop-static-image.yaml`):
+Current wiring (in `clusters/default/infra/apps/zot/config.json` + `clusters/default/intikepri-static-image.yaml`):
 
 | ImageRepository | Receiver | zot events sink |
 |---|---|---|
 | `intikepri-static` | `intikepri-static-image` (type `generic`) | one HTTP sink → receiver's internal webhook URL |
-| `waterstop-static` | `waterstop-static-image` (type `generic`) | one HTTP sink → `/hook/3afb0b9d3da54facac2ed522fa991ec7f56c8e1505e79c3cca0053f581b10659` |
 
 To add a new image webhook (e.g. after migrating another repo to zot):
 

@@ -43,13 +43,8 @@ kubectl create secret generic -n flux-system opentofu-secrets \
   --from-literal=cloudflare_api_token='<token>' \
   --from-literal=openbao_token=$ROOT_TOKEN \
   --from-literal=cloudflare_zone_id='<zone-id>' \
-  --from-literal=cloudflare_account_id='<account-id>' \
-  --from-literal=waterstop_cloudflare_api_token='<waterstop-token>' \
-  --from-literal=waterstop_cloudflare_account_id='<waterstop-account-id>' \
-  --from-literal=waterstop_cloudflare_zone_id='<waterstop-zone-id>'
+  --from-literal=cloudflare_account_id='<account-id>'
 ```
-
-The `waterstop_*` token is scoped to the waterstop Cloudflare account and zone and needs Tunnel, DNS, and Single Redirect edit permissions.
 
 These are bootstrap secrets — they can't come from OpenBao since OpenTofu is configuring OpenBao itself.
 
@@ -269,8 +264,6 @@ kube-state-metrics), VictoriaLogs with a vlagent DaemonSet, and a Matrix alert b
 ## Pushing images to zot
 
 The zot registry is public at `registry.kudofools.dev` (via the VPS relay) and internal at `zot.zot.svc:5000`. `public/*` images are pullable anonymously; pushes always require auth (LDAP users from LLDAP).
-
-Per-repo ACLs in `clusters/default/infra/apps/zot/config.json`: `waterstop/waterstop-static` is anonymously readable, and writable by the `waterstop` LLDAP group. CI pushes as `waterstop-bot`, which must be a member of that group.
 
 ### Via podman (anywhere with access)
 
