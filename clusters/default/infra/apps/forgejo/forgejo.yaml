@@ -49,6 +49,8 @@ spec:
           env:
             - name: GITEA_WORK_DIR
               value: /data
+            - name: FORGEJO__WEBHOOK__DELIVER_TIMEOUT
+              value: "30"
             - name: FORGEJO__SERVER__LFS_JWT_SECRET
               valueFrom:
                 secretKeyRef:
