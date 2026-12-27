@@ -41,7 +41,7 @@ spec:
               mountPath: /data
       containers:
         - name: forgejo
-          image: codeberg.org/forgejo/forgejo:16.0.5
+          image: codeberg.org/forgejo/forgejo:17.0.5
           securityContext:
             allowPrivilegeEscalation: false
             seccompProfile:
