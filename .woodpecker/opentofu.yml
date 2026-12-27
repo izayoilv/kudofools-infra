@@ -13,12 +13,12 @@ when:
   - event: manual
 
 variables:
-  - &tflint "ghcr.io/terraform-linters/tflint:v0.64.0"
-  - &tofu "ghcr.io/opentofu/opentofu:1.12.6"
+  - &tflint "ghcr.io/terraform-linters/tflint:v0.66.0"
+  - &tofu "ghcr.io/opentofu/opentofu:1.13.13"
 
 clone:
   git:
-    image: woodpeckerci/plugin-git:2.10.1
+    image: woodpeckerci/plugin-git:2.12.1
     settings:
       depth: 1
       lfs: false

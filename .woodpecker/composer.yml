@@ -8,11 +8,11 @@ when:
   - event: manual
 
 variables:
-  - &buildkit "moby/buildkit:v0.33.0"
+  - &buildkit "moby/buildkit:v0.35.2"
 
 clone:
   git:
-    image: woodpeckerci/plugin-git:2.10.1
+    image: woodpeckerci/plugin-git:2.12.1
     settings:
       depth: 1
       lfs: false
@@ -34,5 +34,5 @@ steps:
           --frontend dockerfile.v0
           --local context=images/composer
           --local dockerfile=images/composer
-          --output type=image,name=zot.zot.svc:5000/public/composer:2.10,push=true,registry.insecure=true
+          --output type=image,name=zot.zot.svc:5000/public/composer:2.11,push=true,registry.insecure=true
           --output type=image,name=zot.zot.svc:5000/public/composer:latest,push=true,registry.insecure=true

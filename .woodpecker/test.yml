@@ -2,12 +2,12 @@ when:
   event: [push, manual]
 
 variables:
-  - &buildkit "moby/buildkit:v0.33.0"
-  - &alpine "alpine:3.24.2"
+  - &buildkit "moby/buildkit:v0.35.2"
+  - &alpine "alpine:3.25.1"
 
 clone:
   git:
-    image: woodpeckerci/plugin-git:2.10.1
+    image: woodpeckerci/plugin-git:2.12.1
     settings:
       depth: 1
       lfs: false

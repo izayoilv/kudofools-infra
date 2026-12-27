@@ -4,15 +4,15 @@ terraform {
   required_providers {
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = "~> 5.25.0"
+      version = "~> 5.30.0"
     }
     vault = {
       source  = "hashicorp/vault"
-      version = "~> 5.12.0"
+      version = "~> 5.14.0"
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 3.2.1"
+      version = "~> 3.6.0"
     }
     random = {
       source  = "hashicorp/random"

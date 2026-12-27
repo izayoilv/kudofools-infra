@@ -27,7 +27,7 @@ spec:
         fsGroup: 1000
       initContainers:
         - name: init-config
-          image: alpine:3.24.2
+          image: alpine:3.25.1
           command:
             [
               "sh",
