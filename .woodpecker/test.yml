@@ -28,7 +28,7 @@ steps:
       - mkdir -p ~/.docker
       - echo "{\"auths\":{\"zot.zot.svc:5000\":{\"username\":\"izayoilv\",\"password\":\"$${REGISTRY_PASSWORD}\"}}}" > ~/.docker/config.json
       - mkdir -p /tmp/build
-      - echo 'FROM alpine:3.24.2' > /tmp/build/Dockerfile
+      - echo 'FROM alpine:3.25.1' > /tmp/build/Dockerfile
       - echo 'CMD ["echo", "hello-from-woodpecker"]' >> /tmp/build/Dockerfile
       - |
         echo "waiting for buildkitd..."

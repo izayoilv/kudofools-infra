@@ -300,4 +300,4 @@ For additional protection, consider [Cloudflare Access](https://developers.cloud
 
 `curlimages/curl` images after v7.77 have DNS resolution problems in Kubernetes due to Alpine's musl libc resolver interacting badly with `ndots:5` and search domains in `/etc/resolv.conf`. The symptom is `curl: (6) Could not resolve host`.
 
-Use `alpine:3.21` + `apk add curl` instead, or use `curlimages/curl:7.77.0`.
+Use `alpine:3.25.1` + `apk add curl` instead, or use `curlimages/curl:7.77.0`.

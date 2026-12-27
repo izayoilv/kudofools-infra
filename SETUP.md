@@ -257,7 +257,7 @@ Builds run in the `woodpecker-pipelines` namespace and push via buildkitd to the
 ```yaml
 steps:
   build-and-push:
-    image: moby/buildkit:v0.33.0
+    image: moby/buildkit:v0.35.2
     environment:
       REGISTRY_PASSWORD:
         from_secret: registry_password
@@ -275,7 +275,7 @@ To verify the push succeeded, query the registry API from the pipeline:
 
 ```yaml
 verify:
-  image: alpine:3.21
+  image: alpine:3.25.1
   environment:
     REGISTRY_PASSWORD:
       from_secret: registry_password
