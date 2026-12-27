@@ -54,7 +54,7 @@ OpenBao is deployed by Flux but starts sealed. SSH into the node:
 
 ```bash
 # Install CLI
-curl -sL https://github.com/openbao/openbao/releases/download/v2.6.2/openbao-hsm_2.6.2_linux_arm64.tar.gz -o /tmp/bao.tar.gz
+curl -sL https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_linux_arm64.tar.gz -o /tmp/bao.tar.gz
 tar xzf /tmp/bao.tar.gz -C /tmp
 sudo install /tmp/bao /usr/local/bin/bao
 
