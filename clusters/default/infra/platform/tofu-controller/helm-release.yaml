@@ -23,7 +23,7 @@ spec:
         kind: HelmRepository
         name: tofu-controller
       interval: 12h
-      version: "0.16.5"
+      version: "0.17.0"
   install:
     crds: CreateReplace
     remediation:
