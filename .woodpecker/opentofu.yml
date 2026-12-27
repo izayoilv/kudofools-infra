@@ -3,12 +3,12 @@ when:
     branch: main
     path:
       include:
-        - opentofu/**/*
+        - opentofu/**
         - .woodpecker/opentofu.yml
   - event: pull_request
     path:
       include:
-        - opentofu/**/*
+        - opentofu/**
         - .woodpecker/opentofu.yml
   - event: manual
 

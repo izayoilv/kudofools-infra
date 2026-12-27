@@ -3,7 +3,7 @@ when:
     branch: main
     path:
       include:
-        - images/composer/Dockerfile
+        - images/composer/**
         - .woodpecker/composer.yml
   - event: manual
 

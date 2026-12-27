@@ -3,7 +3,7 @@ when:
     branch: main
     path:
       include:
-        - images/rathole/Dockerfile
+        - images/rathole/**
         - .woodpecker/rathole.yml
   - event: manual
 
