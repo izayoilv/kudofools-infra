@@ -62,21 +62,8 @@ All paths are in the `kudofools` OpenBao instance unless noted.
 | `kv/element-web/webhook-token` | `token` | Flux Receiver (element-web) |
 | `kv/vaultwarden/admin-token` | `admin-token` | Vaultwarden admin panel |
 | `kv/vaultwarden/webhook-token` | `token` | Flux Receiver (vaultwarden) |
-| `kv/grafana/secrets` | `admin-user`, `admin-password` | Grafana (monitoring stack) |
-| `kv/matrix-alertmanager-receiver/secrets` | `MATRIX_ACCESS_TOKEN` | Alertmanager → Matrix bridge |
 
-Full per-app seed commands for the original bootstrap are in [SETUP.md §7](../SETUP.md). Monitoring seeds:
-
-```bash
-# Grafana admin login (save the generated password)
-bao kv put kv/grafana/secrets \
-  admin-user=admin \
-  admin-password="$(openssl rand -base64 32)"
-
-# Matrix bot access token — see docs/matrix.md for creating the @alerts bot
-bao kv put kv/matrix-alertmanager-receiver/secrets \
-  MATRIX_ACCESS_TOKEN='<bot access token>'
-```
+Full per-app seed commands for the original bootstrap are in [SETUP.md §7](../SETUP.md).
 
 ## Notes
 

@@ -48,39 +48,6 @@ If you cannot access the admin room (lost session, not the first user, etc.):
 3. From there: run `reset-password <yourusername>` or invite your account back into the admin room.
 4. **Remove the `emergency_password` afterwards and restart.**
 
-## Alerts bot (used by the monitoring stack)
-
-The monitoring stack posts alerts through a dedicated Matrix account:
-
-1. In the admin room, create the bot (pick a strong password and save it):
-   ```
-   create-user alerts <password>
-   ```
-2. Create a room for alerts (e.g. `#alerts:kudofools.dev`) from your admin account and invite `@alerts:conduit.kudofools.dev`.
-3. Get the bot's access token (creates a login device):
-   ```bash
-   curl -s -XPOST https://conduit.kudofools.dev/_matrix/client/v3/login \
-     -H 'Content-Type: application/json' \
-     -d '{"type":"m.login.password","identifier":{"type":"m.id.user","user":"alerts"},"password":"<password>","device_id":"ALERTSBOT"}' \
-     | jq -r .access_token
-   ```
-
-   > Each login without `device_id` creates a **new device and a new access token** (per the Matrix
-   > spec). Always pass `device_id` for the bot so re-logins reuse one device — note that logging in
-   > with an existing `device_id` invalidates that device's previous token, so re-seed OpenBao after
-   > rotating. `GET /_matrix/client/v3/account/whoami` shows which device a token belongs to;
-   > `GET /_matrix/client/v3/devices` lists them and `DELETE /_matrix/client/v3/devices/{id}` removes
-   > stale ones (do not delete the device whose token the receiver uses).
-4. Note the **internal room ID** (Element → room settings → Advanced → Internal room ID). Conduit creates
-   **room version 12** rooms, whose IDs are create-event hashes **without a `:server` suffix** (e.g.
-   `!YHUMLDOI_KcSD-2Nk-SOMbbvt0pTK1iVXPUokQpZfJs`). Use it exactly as shown — appending
-   `:conduit.kudofools.dev` causes "non-create event for room of unknown version" errors on send.
-5. Store the token in OpenBao (see `SETUP.md`, monitoring section):
-   `kv/matrix-alertmanager-receiver/secrets` → `MATRIX_ACCESS_TOKEN`.
-   The room ID goes into the `mar-config` ConfigMap in `clusters/default/infra/platform/monitoring/matrix-alertmanager-receiver.yaml`.
-
-The room ID is not a secret and lives in git; only the access token is stored in OpenBao and synced via ESO.
-
 ## Notes
 
 - `allow_registration = true` with a registration token in this deployment; the admin bot commands above bypass registration entirely.
