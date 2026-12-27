@@ -10,8 +10,8 @@ metadata:
 data:
   openbao.hcl: |
     ui = true
-    storage "file" {
-      path = "/data"
+    storage "pebbledb" {
+      path = "/data/pebbledb"
     }
     listener "tcp" {
       address     = "0.0.0.0:8200"
