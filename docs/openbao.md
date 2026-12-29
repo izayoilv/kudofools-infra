@@ -66,7 +66,6 @@ Full per-app seed commands for the original bootstrap are in [SETUP.md §7](../S
 
 ## Notes
 
-- **Legacy:** the intikepri cluster stack was retired on 2026-12-30; `kv/zot/intikepri-image-creds` may remain in OpenBao but no cluster resource consumes it.
 - **Legacy:** `kv/registry/auth` (htpasswd for the pre-zot registry) is only referenced by old SETUP.md text — no manifest consumes it. Safe to leave or delete.
 - Secret values generated for you (admin tokens, passwords) are shown once; store them in your password manager.
 - Rotations: use `kv patch` + force-sync + a workload restart where the app reads secrets only at boot. See OPERATIONS.md.
