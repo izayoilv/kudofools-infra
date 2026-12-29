@@ -83,7 +83,6 @@ clusters/default/
 ├── kudofools-infra.yaml     # Kustomization: syncs infra/
 ├── kudofools-eso.yaml       # Kustomization: syncs eso-resources/
 ├── kudofools-opentofu.yaml  # Kustomization: syncs opentofu/ Terraform CRD
-├── intikepri-*.yaml         # intikepri-related Flux resources
 ├── infra/                   # Applied by infra
 │   ├── system/              # Namespaces, LimitRanges, NetworkPolicies, PVCs
 │   ├── platform/

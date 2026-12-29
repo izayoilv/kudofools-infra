@@ -52,7 +52,6 @@ All paths are in the `kudofools` OpenBao instance unless noted.
 | `kv/forgejo/secrets` | `LFS_JWT_SECRET`, `INTERNAL_TOKEN`, `JWT_SECRET` | Forgejo |
 | `kv/lldap/secrets` | `LLDAP_LDAP_USER_PASS`, `LLDAP_JWT_SECRET`, `LLDAP_KEY_SEED` | lldap |
 | `kv/zot/secrets` | `ldap-creds.json` | zot LDAP bind |
-| `kv/zot/intikepri-image-creds` | `username`, `password` | Flux image automation (intikepri) |
 | `kv/rathole/client.toml` | `client.toml` | rathole relay client |
 | `kv/kudofools-infra/cloudflare-token` | `token` | cert-manager DNS-01 |
 | `kv/kudofools-infra/netbird-mgmt-api-key` | `token` | NetBird operator |
@@ -67,7 +66,7 @@ Full per-app seed commands for the original bootstrap are in [SETUP.md §7](../S
 
 ## Notes
 
-- **intikepri** workloads use a separate OpenBao instance (`ClusterSecretStore/intikepri-openbao`); its seeds are documented in the `intikepri-infra` repo, not here.
+- **Legacy:** the intikepri cluster stack was retired on 2026-12-30; `kv/zot/intikepri-image-creds` may remain in OpenBao but no cluster resource consumes it.
 - **Legacy:** `kv/registry/auth` (htpasswd for the pre-zot registry) is only referenced by old SETUP.md text — no manifest consumes it. Safe to leave or delete.
 - Secret values generated for you (admin tokens, passwords) are shown once; store them in your password manager.
 - Rotations: use `kv patch` + force-sync + a workload restart where the app reads secrets only at boot. See OPERATIONS.md.

@@ -205,13 +205,9 @@ Image pushes to zot trigger instant image-automation scans: zot's `events` exten
 
 Generic receivers accept any POST; security is the random webhook path (no signature check, unlike the Forgejo webhooks).
 
-Current wiring (in `clusters/default/infra/apps/zot/config.json` + `clusters/default/intikepri-static-image.yaml`):
+No image webhook receivers or zot event sinks are currently configured.
 
-| ImageRepository | Receiver | zot events sink |
-|---|---|---|
-| `intikepri-static` | `intikepri-static-image` (type `generic`) | one HTTP sink → receiver's internal webhook URL |
-
-To add a new image webhook (e.g. after migrating another repo to zot):
+To add a new image webhook:
 
 ```bash
 # 1. Add a generic Receiver for the ImageRepository (kudofools-infra manifest):
@@ -238,31 +234,6 @@ To force immediate reconciliation instead of waiting for the interval:
 
 ```bash
 kubectl annotate terraform -n flux-system opentofu reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-```
-
-## Reconciling Image Automation Resources
-
-To force immediate reconciliation of image automation resources instead of waiting for the polling interval:
-
-```bash
-# Force ImageRepository to check the zot registry
-kubectl annotate imagerepository -n flux-system intikepri-static reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-kubectl annotate imagerepository -n flux-system intikepri-cms reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-
-# Force ImagePolicy to re-evaluate tag ordering
-kubectl annotate imagepolicy -n flux-system intikepri-static reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-kubectl annotate imagepolicy -n flux-system intikepri-cms reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-
-# Force ImageUpdateAutomation to commit image updates
-kubectl annotate imageupdateautomation -n flux-system intikepri-static reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-kubectl annotate imageupdateautomation -n flux-system intikepri-cms reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-
-# Force Receiver to process webhook
-kubectl annotate receiver -n flux-system intikepri-static-git reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-kubectl annotate receiver -n flux-system intikepri-static-image reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-kubectl annotate receiver -n flux-system intikepri-cms-git reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-kubectl annotate receiver -n flux-system intikepri-cms-image reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
-kubectl annotate receiver -n flux-system kudofools-infra-webhook reconcile.fluxcd.io/requestedAt="$(date +%s)" --field-manager=flux
 ```
 
 ## Building the rathole client image
